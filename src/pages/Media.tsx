@@ -58,7 +58,7 @@ export function Media() {
   );
 }
 
-function Lightbox({
+export function Lightbox({
   items,
   index,
   onChange,

@@ -1,9 +1,10 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { usePage } from "@/content/SiteContent";
 import type { PageContent } from "@/content/pages";
-import { VideoPlayer } from "@/components/news";
+import { PostImage, VideoPlayer } from "@/components/news";
+import { Lightbox } from "@/pages/Media";
 import { Icon } from "@/components/icons";
-import { Button, Check, Eyebrow, Paragraphs, Reveal, Rich, SectionTitle } from "@/components/ui";
+import { Button, Check, Paragraphs, Reveal, Rich, SectionTitle } from "@/components/ui";
 
 type Smcl = PageContent<"smcl">;
 
@@ -23,6 +24,7 @@ export function Smcl() {
   return (
     <>
       <Header data={page.header} />
+      {page.gallery.visible && <Gallery data={page.gallery} />}
       {page.why.visible && <Why data={page.why} />}
       {page.ambition.visible && <Ambition data={page.ambition} />}
       {page.salon.visible && <Salon data={page.salon} />}
@@ -30,7 +32,6 @@ export function Smcl() {
       {page.pillars.visible && <Pillars data={page.pillars} />}
       {page.timeline.visible && <Timeline data={page.timeline} />}
       {page.recommendations.visible && <Recommendations data={page.recommendations} />}
-      <Join data={page.join} />
     </>
   );
 }
@@ -55,8 +56,7 @@ function Header({ data }: { data: Smcl["header"] }) {
           <div className="flex flex-wrap items-center gap-3">
             <span className="inline-flex items-center gap-2.5 rounded-full bg-white/10 px-4 py-2 text-sm font-semibold">
               <span className="relative flex h-2.5 w-2.5">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-sun opacity-75" />
-                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-sun" />
+                  <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-sun" />
               </span>
               {data.eyebrow}
             </span>
@@ -87,6 +87,40 @@ function Header({ data }: { data: Smcl["header"] }) {
           </div>
         )}
       </div>
+    </section>
+  );
+}
+
+// ─── Le salon en images ──────────────────────────────────────────────────────
+function Gallery({ data }: { data: Smcl["gallery"] }) {
+  const [lightbox, setLightbox] = useState<number | null>(null);
+  const items = data.items.filter((p) => p.image);
+  if (items.length === 0 && !data.video) return null;
+
+  return (
+    <section id="en-images" className="container-site scroll-mt-28 py-24 md:py-32">
+      <SectionTitle eyebrow={data.eyebrow} title={data.title}>
+        {data.text && <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">{data.text}</p>}
+      </SectionTitle>
+      <div className="mt-12 columns-1 gap-4 sm:columns-2 md:gap-6 lg:columns-3">
+        {items.map((item, i) => (
+          <Reveal key={i} className="mb-4 break-inside-avoid md:mb-6">
+            <button type="button" onClick={() => setLightbox(i)} className="group block w-full cursor-zoom-in text-left" aria-label={`Agrandir la photo ${i + 1}${item.caption ? ` : ${item.caption}` : ""}`}>
+              <span className="block overflow-hidden rounded-2xl">
+                <PostImage image={item.image} sizes="(min-width: 1024px) 420px, (min-width: 640px) 50vw, 100vw" className="h-auto w-full transition-transform duration-700 group-hover:scale-[1.04]" />
+              </span>
+              {item.caption && <span className="mt-3 block text-sm leading-snug text-ink-soft">{item.caption}</span>}
+            </button>
+          </Reveal>
+        ))}
+        {data.video && (
+          <Reveal className="mb-4 break-inside-avoid md:mb-6">
+            <VideoPlayer video={data.video} title={data.videoTitle || "Le SMCL 2026 en vidéo"} className="aspect-[3/4]" />
+            {data.videoTitle && <p className="mt-3 text-sm leading-snug text-ink-soft">{data.videoTitle}</p>}
+          </Reveal>
+        )}
+      </div>
+      {lightbox !== null && <Lightbox items={items} index={lightbox} onChange={setLightbox} />}
     </section>
   );
 }
@@ -258,7 +292,7 @@ function Timeline({ data }: { data: Smcl["timeline"] }) {
                   <p className="mt-2 leading-relaxed text-ink">{step.action}</p>
                 </div>
                 <div className="md:col-span-4">
-                  <p className="text-xs font-semibold tracking-wider text-muted uppercase">Résultats attendus</p>
+                  <p className="text-xs font-semibold tracking-wider text-muted uppercase">Livrables et résultats</p>
                   <p className="mt-2 leading-relaxed text-ink-soft">{step.result}</p>
                 </div>
               </div>
@@ -289,28 +323,6 @@ function Recommendations({ data }: { data: Smcl["recommendations"] }) {
             </Reveal>
           ))}
         </ul>
-      </div>
-    </section>
-  );
-}
-
-// ─── Appel à l'inscription ───────────────────────────────────────────────────
-function Join({ data }: { data: Smcl["join"] }) {
-  return (
-    <section className="block-wide relative my-6 overflow-hidden bg-brand md:my-10">
-      <div aria-hidden="true" className="absolute -top-32 -right-32 h-96 w-96 rounded-full bg-sun/20 blur-3xl" />
-      <div className="container-site relative flex flex-col gap-10 py-20 md:flex-row md:items-end md:justify-between md:py-28">
-        <Reveal className="max-w-2xl">
-          <Eyebrow tone="light">SMCL Paris 2026</Eyebrow>
-          <h2 className="mt-6 text-4xl text-white md:text-6xl">
-            <Rich text={data.title} />
-          </h2>
-          {data.text && <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/75">{data.text}</p>}
-        </Reveal>
-        <div className="flex flex-wrap gap-4 self-start md:self-auto">
-          <Button link={data.cta} variant="sun" />
-          <Button link={data.secondary} variant="light" />
-        </div>
       </div>
     </section>
   );

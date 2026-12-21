@@ -88,7 +88,6 @@ function Current({ data }: { data: Home["current"] }) {
         <Reveal className="lg:col-span-7">
           <span className="inline-flex items-center gap-2.5 rounded-full bg-white/10 px-4 py-2 text-sm font-semibold">
             <span className="relative flex h-2.5 w-2.5">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-sun opacity-75" />
               <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-sun" />
             </span>
             {data.eyebrow}
