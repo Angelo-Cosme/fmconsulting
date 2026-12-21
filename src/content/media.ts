@@ -21,13 +21,6 @@ const PHOTOS = {
   "fondation-clement-fort-de-france": [640, 480],
   "delegation-case-pilote-ouidah": [1080, 720],
   "fanou-directeur-associe-2026": [864, 1080],
-  // SMCL Paris 2026 : représentants du cabinet au salon (légendes à venir).
-  "smcl-2026-photo-1": [810, 1080],
-  "smcl-2026-photo-2": [810, 1080],
-  "smcl-2026-photo-3": [1280, 960],
-  "smcl-2026-photo-4": [810, 1080],
-  "smcl-2026-photo-5": [810, 1080],
-  "smcl-2026-photo-6": [1280, 720],
   // Portraits de l'équipe : détourés et recadrés sur un fond commun (800 × 1000).
   "equipe-endurance-martial-fanou-2026": [800, 1000],
   "equipe-romain-da-costa": [800, 1000],
@@ -46,7 +39,6 @@ const VIDEOS = {
   "case-pilote-centre-eya": [540, 960],
   "ministre-mesrs-hommes-affaires-martiniquais": [480, 854],
   "ancb-smcl-2026": [480, 854],
-  "smcl-2026-salon": [480, 640],
 } as const;
 
 export type PhotoName = keyof typeof PHOTOS;

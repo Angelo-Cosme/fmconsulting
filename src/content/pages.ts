@@ -142,16 +142,16 @@ const home = {
         link("link", "Bouton"),
       ],
       defaults: {
-        eyebrow: "Retour sur le SMCL 2026",
-        title: "Mission accomplie au *SMCL 2026*.",
-        text: "Le cabinet FM Consulting a accompagné l'Association nationale des communes du Bénin (ANCB) dans la préparation de sa participation au Salon des Maires et des Collectivités Locales (SMCL) de Paris, et ses représentants étaient présents au salon aux côtés de la délégation béninoise.\n\nCet accompagnement avait été présenté lors de l'Assemblée générale de l'ANCB.",
+        eyebrow: "Activité en cours",
+        title: "Cap sur le *SMCL 2026*.",
+        text: "Le cabinet FM Consulting accompagne l'Association nationale des communes du Bénin (ANCB) dans la préparation de sa participation au Salon des Maires et des Collectivités Locales (SMCL) de Paris.\n\nCet accompagnement a été présenté lors de l'Assemblée générale de l'ANCB.",
         video: video("ancb-smcl-2026", "Communication de FM Consulting à l'Assemblée générale de l'ANCB") as Vid,
         facts: [
           { label: "Événement", value: "Salon des Maires et des Collectivités Locales" },
           { label: "Lieu", value: "Paris" },
           { label: "Rôle du cabinet", value: "Accompagnement de l'ANCB" },
         ] as { label: string; value: string }[],
-        link: { label: "Revivre la mission", href: "/smcl-2026" } as Link,
+        link: { label: "Découvrir la mission", href: "/smcl-2026" } as Link,
       },
     }),
     pillars: section({
@@ -375,8 +375,7 @@ const home = {
         title: "Nos missions *sur le terrain*.",
         text: "Délégations, rencontres institutionnelles et temps forts culturels : revivez quelques-unes de nos actions.",
         items: [
-          { title: "SMCL 2026 : le cabinet au salon, aux côtés de la délégation béninoise", video: video("smcl-2026-salon", "Le cabinet FM Consulting au Salon des Maires et des Collectivités Locales 2026, à Paris") },
-          { title: "SMCL 2026 : communication à l'Assemblée générale de l'ANCB, que le cabinet a accompagnée", video: video("ancb-smcl-2026", "Communication de FM Consulting à l'Assemblée générale de l'ANCB") },
+          { title: "En cours : accompagnement de l'ANCB pour le SMCL 2026, communication à l'Assemblée générale de l'ANCB", video: video("ancb-smcl-2026", "Communication de FM Consulting à l'Assemblée générale de l'ANCB") },
           { title: "Hommes d'affaires martiniquais reçus par la Ministre de l'Enseignement supérieur", video: video("ministre-mesrs-hommes-affaires-martiniquais", "Rencontre des hommes d'affaires martiniquais avec la Ministre de l'Enseignement supérieur") },
           { title: "Délégation de Martinique à la mairie de Ouidah", video: video("delegation-martinique-ouidah", "Délégation de Martinique à la mairie de Ouidah") },
           { title: "Délégation de Martinique à la mairie de Savè", video: video("delegation-martinique-save", "Délégation de Martinique à la mairie de Savè") },
@@ -658,8 +657,7 @@ const media = {
         eyebrow: "Vidéos",
         title: "Sur le *terrain*.",
         items: [
-          { title: "SMCL 2026 : le cabinet au Salon des Maires et des Collectivités Locales, à Paris, aux côtés de la délégation béninoise", video: video("smcl-2026-salon", "Le cabinet FM Consulting au Salon des Maires et des Collectivités Locales 2026, à Paris") },
-          { title: "SMCL 2026 : communication lors de l'Assemblée générale de l'ANCB, que le cabinet a accompagnée dans la préparation du Salon des Maires et des Collectivités Locales", video: video("ancb-smcl-2026", "Communication de FM Consulting à l'Assemblée générale de l'ANCB") },
+          { title: "Nos activités en cours : communication lors de l'Assemblée générale de l'ANCB, que le cabinet accompagne dans la préparation du Salon des Maires et des Collectivités Locales (SMCL)", video: video("ancb-smcl-2026", "Communication de FM Consulting à l'Assemblée générale de l'ANCB") },
           { title: "Visite des hommes d'affaires martiniquais : rencontre avec la Ministre de l'Enseignement supérieur du Bénin", video: video("ministre-mesrs-hommes-affaires-martiniquais", "Rencontre des hommes d'affaires martiniquais avec la Ministre de l'Enseignement supérieur") },
           { title: "Visite de la délégation de Martinique à la mairie de Ouidah", video: video("delegation-martinique-ouidah", "Délégation de Martinique à la mairie de Ouidah") },
           { title: "Visite de la délégation de Martinique à la mairie de Savè", video: video("delegation-martinique-save", "Délégation de Martinique à la mairie de Savè") },
@@ -765,13 +763,15 @@ const contact = {
   },
 } satisfies PageDef;
 
-// ─── Mission SMCL Paris 2026 (événement passé) ───────────────────────────────
+// ─── Mission SMCL Paris 2026 (activité en cours) ─────────────────────────────
 // Textes tirés de la « Fiche signalétique du SMCL 2026 » et de la feuille de route
 // « Coopération décentralisée & diplomatie territoriale » (AG de l'ANCB).
+const SMCL_SIGNUP = "https://smcl.beninois-du-monde.com/inscription";
+
 const smcl = {
   title: "Mission SMCL 2026",
   path: "/smcl-2026",
-  help: "Page dédiée à l'accompagnement de l'ANCB pour le Salon des Maires et des Collectivités Locales de Paris (événement passé).",
+  help: "Page dédiée à l'activité en cours : l'accompagnement de l'ANCB pour le Salon des Maires et des Collectivités Locales de Paris.",
   sections: {
     header: section({
       label: "En-tête de page",
@@ -786,9 +786,9 @@ const smcl = {
         link("secondary", "Bouton secondaire"),
       ],
       defaults: {
-        eyebrow: "Mission accomplie · Accompagnement de l'ANCB",
+        eyebrow: "Activité en cours · Accompagnement de l'ANCB",
         title: "SMCL Paris 2026 : le *tremplin international* des communes du Bénin.",
-        text: "Le cabinet FM Consulting a accompagné l'Association nationale des communes du Bénin (ANCB) dans la préparation de la participation des élus locaux béninois au Salon des Maires et des Collectivités Locales de Paris, pour une diplomatie territoriale incisive et offensive. Ses représentants étaient présents au salon aux côtés de la délégation.",
+        text: "Le cabinet FM Consulting accompagne l'Association nationale des communes du Bénin (ANCB) dans la préparation de la participation des élus locaux béninois au Salon des Maires et des Collectivités Locales de Paris, pour une diplomatie territoriale incisive et offensive.",
         video: video("ancb-smcl-2026", "Communication de FM Consulting à l'Assemblée générale de l'ANCB") as Vid,
         facts: [
           { label: "Lieu", value: "Paris Expo, Porte de Versailles" },
@@ -796,42 +796,18 @@ const smcl = {
           { label: "Communes concernées", value: "Les 77 communes du Bénin" },
         ] as { label: string; value: string }[],
         countdown: "",
-        cta: { label: "Voir le salon en images", href: "#en-images" } as Link,
+        cta: { label: "Inscrire ma commune", href: SMCL_SIGNUP } as Link,
         secondary: { label: "Nous contacter", href: "/contact" } as Link,
       },
     }),
-    gallery: section({
-      label: "Le salon en images",
-      hideable: true,
-      fields: [
-        eyebrow,
-        title(),
-        area("text", "Texte", undefined, 3),
-        list("items", "Photos", "une photo", [image("image", "Photo"), text("caption", "Légende", "Affichée sous la photo dès qu'elle est renseignée.")], { summary: "caption" }),
-        text("videoTitle", "Légende de la vidéo"),
-        videoField("video", "Vidéo"),
-      ],
-      defaults: {
-        eyebrow: "Retour en images",
-        title: "Le SMCL 2026 *en images*.",
-        text: "Quelques moments forts de la présence des représentants du cabinet au salon, à Paris Expo Porte de Versailles, aux côtés de la délégation béninoise.",
-        // Légendes à venir : à renseigner ici ou depuis le dashboard.
-        items: [1, 2, 3, 4, 5, 6].map((n) => ({
-          image: photo(`smcl-2026-photo-${n}` as "smcl-2026-photo-1", "Les représentants du cabinet FM Consulting au SMCL 2026, à Paris") as Img,
-          caption: "",
-        })),
-        videoTitle: "",
-        video: video("smcl-2026-salon", "Le cabinet FM Consulting au Salon des Maires et des Collectivités Locales 2026, à Paris") as Vid,
-      },
-    }),
     why: section({
-      label: "Pourquoi ce salon",
+      label: "Pourquoi aujourd'hui",
       hideable: true,
       fields: [eyebrow, title(), area("text", "Texte", "Laissez une ligne vide entre deux paragraphes.", 6), area("quote", "Encadré « engagement »", undefined, 3), text("quoteAuthor", "Auteur de l'encadré")],
       defaults: {
-        eyebrow: "Pourquoi ce salon ?",
+        eyebrow: "Pourquoi aujourd'hui ?",
         title: "L'action internationale n'est plus un luxe : *c'est un levier*.",
-        text: "Vos territoires regorgent d'opportunités. Pour libérer leur plein potentiel, l'action internationale est devenue un levier stratégique de développement local, de financement et d'attractivité.\n\nAlors que les 77 communes du Bénin renouvelaient la gouvernance de leur association faîtière, l'ANCB, le renforcement de l'action extérieure des collectivités locales s'est imposé comme un levier déterminant d'attractivité, de transfert de compétences et de financement du développement local.\n\nLe Salon des Maires et des Collectivités Locales est le plus grand rassemblement d'élus territoriaux d'Europe. Aux côtés de l'ANCB, notre ambition était d'en faire le grand tremplin international du municipalisme béninois.",
+        text: "Vos territoires regorgent d'opportunités. Pour libérer leur plein potentiel, l'action internationale est devenue un levier stratégique de développement local, de financement et d'attractivité.\n\nÀ l'heure où les 77 communes du Bénin renouvellent la gouvernance de leur association faîtière, l'ANCB, le renforcement de l'action extérieure des collectivités locales est un levier déterminant d'attractivité, de transfert de compétences et de financement du développement local.\n\nLe Salon des Maires et des Collectivités Locales est le plus grand rassemblement d'élus territoriaux d'Europe. Aux côtés de l'ANCB, notre ambition est d'en faire le grand tremplin international du municipalisme béninois.",
         quote: "Mettre à disposition des maires béninois plus de 30 ans d'expérience au cœur des collectivités territoriales françaises, un accès direct aux réseaux d'élus en France et une maîtrise des dispositifs d'appui institutionnels et financiers (MEAE, AFD, Union européenne).",
         quoteAuthor: "L'expert-conseil de FM Consulting, cadre dirigeant retraité de la fonction publique territoriale française",
       },
@@ -865,7 +841,7 @@ const smcl = {
       defaults: {
         eyebrow: "Au SMCL",
         title: "Une vitrine *d'exception* pour les communes béninoises.",
-        text: "Le salon a offert une vitrine unique pour valoriser les potentialités des communes du Bénin et nouer des partenariats concrets avec les collectivités françaises.",
+        text: "Le salon offre une vitrine unique pour valoriser les potentialités des communes du Bénin et nouer des partenariats concrets avec les collectivités françaises.",
         leftTitle: "Positionnement au salon",
         positioning: [
           { title: "Stand institutionnel ANCB", text: "Vitrine de l'intercommunalité et du dynamisme territorial béninois." },
@@ -927,7 +903,7 @@ const smcl = {
       ],
       defaults: {
         eyebrow: "Étape par étape",
-        title: "Les étapes *de la mission*.",
+        title: "Le calendrier *de la mission*.",
         items: [
           { period: "Diagnostic", action: "Restitution après l'AG de l'ANCB et cartographie des besoins des 77 communes.", result: "Relevé des intentions de coopération et constitution du groupe de travail ANCB." },
           { period: "Cadrage technique", action: "Cadrage technique des projets ; contacts avec l'AMF, Cités Unies France et le MEAE.", result: "Catalogue officiel des projets de coopération des communes béninoises." },
@@ -946,9 +922,19 @@ const smcl = {
         title: "Nos *recommandations*.",
         items: [
           { title: "Une commission permanente « Coopération décentralisée & Attractivité »", text: "Créée au sein de l'ANCB pour assurer le suivi technique des partenariats." },
-          { title: "Pérenniser les partenariats noués au salon", text: "Assurer le suivi des contacts et des engagements pris à Paris, jusqu'à la signature des conventions et au dépôt des dossiers de cofinancement." },
+          { title: "Le SMCL 2026 à l'agenda prioritaire des maires", text: "Inscrire le déplacement dès le renouvellement du bureau." },
           { title: "Une approche par pôles territoriaux", text: "Mutualiser, par pôles ou intercommunalités, les projets présentés aux partenaires français et internationaux." },
         ] as { title: string; text: string }[],
+      },
+    }),
+    join: section({
+      label: "Appel à l'inscription",
+      fields: [title(), area("text", "Texte", undefined, 3), link("cta", "Bouton principal"), link("secondary", "Bouton secondaire")],
+      defaults: {
+        title: "Donnons ensemble à vos mandats une *dimension internationale*.",
+        text: "La coopération décentralisée ne doit plus être réservée à quelques communes privilégiées : elle doit bénéficier aux 77 territoires du Bénin, urbains comme ruraux. L'ANCB et notre réseau d'experts sont à votre disposition pour vous accompagner.",
+        cta: { label: "Inscrire ma commune", href: SMCL_SIGNUP } as Link,
+        secondary: { label: "Programme détaillé", href: "https://smcl.beninois-du-monde.com/programme" } as Link,
       },
     }),
   },
